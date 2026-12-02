@@ -1,17 +1,17 @@
 <% layout('layout/page.ejs') %>
 <h1>Регистрация и вход</h1>
 <p>Введите имя пользователя и пароль. Если такого пользователя ещё нет, будет создана учётная запись.</p>
-<form class="form-horizontal">
+<form class="form-horizontal" action="/logreg" method="post">
   <div class="row mb-3">
     <label class="col-sm-2 col-form-label" for="username">Имя</label>
     <div class="col-sm-5">
-      <input class="form-control" id="username" type="text" placeholder="Введите имя" required>
+      <input class="form-control" id="username" name="username" type="text" placeholder="Введите имя" required>
     </div>
   </div>
   <div class="row mb-3">
     <label class="col-sm-2 col-form-label" for="password">Пароль</label>
     <div class="col-sm-5">
-      <input class="form-control" id="password" type="password" placeholder="Введите пароль" required>
+      <input class="form-control" id="password" name="password" type="password" placeholder="Введите пароль" required>
     </div>
   </div>
   <div class="offset-sm-2">
