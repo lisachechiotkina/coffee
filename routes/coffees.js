@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 var Coffee = require('../models/coffee').Coffee; // <-- Подключили модель
+var checkAuth = require('../middlewares/checkAuth');
 
 /* GET users listing. */
 router.get('/', function(req, res, next) {
@@ -8,7 +9,7 @@ router.get('/', function(req, res, next) {
 });
 
 /* Страница кофе */
-router.get("/:nick", async function(req, res, next) {
+router.get("/:nick", checkAuth, async function(req, res, next) {
   var drinks = await Coffee.find({nick: req.params.nick});
   if(!drinks.length) return next(new Error("Нет такого кофе в базе"));
   var drink = drinks[0];
