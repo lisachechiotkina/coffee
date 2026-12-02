@@ -14,9 +14,9 @@
       </button>
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="/coffees/espresso">Эспрессо</a></li>
-          <li class="nav-item"><a class="nav-link" href="/coffees/cappuccino">Капучино</a></li>
-          <li class="nav-item"><a class="nav-link" href="/coffees/latte">Латте</a></li>
+          <% if (typeof nav !== 'undefined') { nav.forEach(function(drink) { %>
+            <li class="nav-item"><a class="nav-link" href="/coffees/<%= encodeURIComponent(drink.nick) %>"><%= drink.title %></a></li>
+          <% }); } %>
         </ul>
       </div>
     </div>

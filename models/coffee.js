@@ -12,4 +12,5 @@ var coffeeSchema = new Schema({
   }
 });
 
-module.exports.Coffee = mongoose.model("Coffee", coffeeSchema);
+// Ветке 8.4 соответствует coffees, а createDB.js заполняет drinks.
+module.exports.Coffee = mongoose.model("Coffee", coffeeSchema, process.env.COFFEE_COLLECTION || 'coffees');

@@ -41,6 +41,7 @@ app.use(function(req, res, next) {
   req.session.counter = (req.session.counter || 0) + 1;
   next();
 });
+app.use(require('./middlewares/createMenu'));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
