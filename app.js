@@ -3,9 +3,12 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
-var mongoose = require('mongoose'); 
+var mongoose = require('mongoose');
+var session = require('express-session');
+var crypto = require('crypto');
 
-mongoose.connect('mongodb://localhost/coffee'); 
+var mongoUrl = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/coffee';
+mongoose.connect(mongoUrl);
 
 var indexRouter = require('./routes/index');
 var coffeesRouter = require('./routes/coffees');
@@ -23,6 +26,14 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+app.use(session({
+  secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
+  cookie: { maxAge: 60 * 1000 },
+  proxy: true,
+  resave: true,
+  saveUninitialized: true
+}));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
