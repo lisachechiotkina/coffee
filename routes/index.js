@@ -9,7 +9,7 @@ router.get('/', function(req, res, next) {
 });
 
 router.get('/logreg', function(req, res, next) {
-  res.render('logreg', { title: 'Вход' });
+  res.render('logreg', { title: 'Вход', error: null });
 });
 
 router.post('/logreg', async function(req, res, next) {
@@ -17,7 +17,7 @@ router.post('/logreg', async function(req, res, next) {
   var password = req.body.password;
   if (typeof username !== 'string' || !username.trim() ||
       typeof password !== 'string' || !password) {
-    return res.status(400).send('Введите имя и пароль.');
+    return res.status(400).render('logreg', { title: 'Вход', error: 'Введите имя и пароль.' });
   }
   username = username.trim();
   try {
@@ -27,7 +27,7 @@ router.post('/logreg', async function(req, res, next) {
       user = new User({ username: username, password: password });
       await user.save();
     } else if (!await user.checkPassword(password)) {
-      return res.render('logreg', { title: 'Вход' });
+      return res.status(401).render('logreg', { title: 'Вход', error: 'Пароль неверный' });
     }
 
     // При входе меняем идентификатор сессии, сохраняя счётчик посещений.
@@ -45,7 +45,7 @@ router.post('/logreg', async function(req, res, next) {
     });
   } catch (err) {
     if (err.code === 11000) {
-      return res.status(409).send('Это имя уже зарегистрировано. Повторите вход.');
+      return res.status(409).render('logreg', { title: 'Вход', error: 'Это имя уже зарегистрировано. Повторите вход.' });
     }
     next(err);
   }

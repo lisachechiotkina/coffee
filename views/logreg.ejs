@@ -17,4 +17,7 @@
   <div class="offset-sm-2">
     <button class="btn btn-primary" type="submit">Войти</button>
   </div>
+  <% if (error) { %>
+    <div class="alert alert-danger mt-3" role="alert"><%= error %></div>
+  <% } %>
 </form>
