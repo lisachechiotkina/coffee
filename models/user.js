@@ -19,6 +19,12 @@ userSchema.methods.encryptPassword = async function(password) {
   return hash.toString('hex');
 };
 
+userSchema.methods.checkPassword = async function(password) {
+  var actual = Buffer.from(await this.encryptPassword(password), 'hex');
+  var expected = Buffer.from(this.hashedPassword, 'hex');
+  return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
+};
+
 // В коллекцию попадают только соль и хеш. Вычисляем хеш перед проверкой полей.
 userSchema.pre('validate', async function() {
   if (this.$locals.password) {
