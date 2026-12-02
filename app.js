@@ -5,6 +5,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var mongoose = require('mongoose');
 var session = require('express-session');
+var MongoStore = require('connect-mongo').MongoStore;
 var crypto = require('crypto');
 
 var mongoUrl = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/coffee';
@@ -32,7 +33,8 @@ app.use(session({
   cookie: { maxAge: 60 * 1000 },
   proxy: true,
   resave: true,
-  saveUninitialized: true
+  saveUninitialized: true,
+  store: MongoStore.create({ mongoUrl: mongoUrl })
 }));
 
 app.use('/', indexRouter);
